@@ -1,0 +1,60 @@
+======
+Conversão RGB → HSV – Fundamentos
+O modelo HSV representa a cor de forma mais intuitiva para humanos, separando matiz (H), saturação (S) e brilho (V). Para converter RGB em HSV, primeiro normalizamos os valores RGB para o intervalo 0–1:
+R'=\frac{R}{255},\quad G'=\frac{G}{255},\quad B'=\frac{B}{255}
+Em seguida, calculamos:
+C_{\max }=\max (R',G',B')
+C_{\min }=\min (R',G',B')
+\Delta =C_{\max }-C_{\min }
+Cálculo do H (Hue)
+Se \Delta =0, então H=0.
+Se C_{\max }=R':
+
+Se C_{\max }=G':
+H=60^{\circ }\cdot \left( \frac{B'-R'}{\Delta }+2\right) 
+Se C_{\max }=B':
+H=60^{\circ }\cdot \left( \frac{R'-G'}{\Delta }+4\right) 
+Cálculo do S (Saturação)
+Se C_{\max }=0, então S=0.
+Caso contrário:
+S=\frac{\Delta }{C_{\max }}
+Cálculo do V (Value)
+V=C_{\max }
+
+Exemplo prático
+RGB = (70, 255, 10)
+Normalização:
+- R'=0,27
+- G'=1
+- B'=0,039
+C_{\max }=1,\quad C_{\min }=0,039,\quad \Delta =0,961
+Como C_{\max }=G':
+H=60^{\circ }\cdot \left( \frac{B'-R'}{\Delta }+2\right) 
+H\approx 60^{\circ }\cdot (-0,24+2)=105,6^{\circ }
+S=\frac{0,961}{1}=0,961=96,1\% 
+V=1=100\% 
+Resultado:
+HSV ≈ (105,6° ; 96% ; 100%)
+=========
+
+Código Python de referência
+import colorsys
+
+def rgb_para_hsv(r, g, b):
+    R = r / 255.0
+    G = g / 255.0
+    B = b / 255.0
+
+    h, s, v = colorsys.rgb_to_hsv(R, G, B)
+
+    return h * 360, s * 100, v * 100
+
+
+if __name__ == "__main__":
+    r, g, b = 70, 255, 10
+    h, s, v = rgb_para_hsv(r, g, b)
+    print(f"RGB({r}, {g}, {b}) -> H={h:.1f}°, S={s:.1f}%, V={v:.1f}%")
+
+
+
+

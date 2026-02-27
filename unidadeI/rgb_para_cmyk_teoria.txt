@@ -1,0 +1,37 @@
+=====
+Conversão CMYK → RGB – Fundamentos
+A conversão do modelo CMYK para RGB é necessária quando se trabalha com imagens originalmente preparadas para impressão (CMYK) e que precisam ser exibidas em telas (RGB). O modelo CMYK é subtrativo, enquanto o RGB é aditivo.
+1. Interpretação dos valores CMYK
+Os valores de C, M, Y e K variam entre 0 e 1.
+Eles representam a quantidade de pigmento aplicada na impressão.
+2. Fórmulas de conversão
+Para converter CMYK em RGB, usamos:
+R=255\cdot (1-C)\cdot (1-K)
+G=255\cdot (1-M)\cdot (1-K)
+B=255\cdot (1-Y)\cdot (1-K)
+O resultado final deve ser arredondado para valores inteiros entre 0 e 255.
+
+Exemplo prático
+CMYK = (0,73 ; 0 ; 0,96 ; 0)
+
+Cálculo:
+- R=255\cdot (1-0,73)\cdot (1-0)=255\cdot 0,27=68,85\approx 70
+- G=255\cdot (1-0)\cdot (1-0)=255
+- B=255\cdot (1-0,96)\cdot (1-0)=255\cdot 0,04=10,2\approx 10
+Resultado:
+RGB = (70, 255, 10)
+Esse é exatamente o valor original antes da conversão para CMYK.
+
+=====
+Código Python de referência:
+def cmyk_para_rgb(c, m, y, k):
+    R = 255 * (1 - c) * (1 - k)
+    G = 255 * (1 - m) * (1 - k)
+    B = 255 * (1 - y) * (1 - k)
+    return int(round(R)), int(round(G)), int(round(B))
+
+
+if __name__ == "__main__":
+    c, m, y, k = 0.73, 0.0, 0.96, 0.0
+    r, g, b = cmyk_para_rgb(c, m, y, k)
+    print(f"CMYK({c}, {m}, {y}, {k}) -> RGB({r}, {g}, {b})")

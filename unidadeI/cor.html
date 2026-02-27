@@ -1,0 +1,39 @@
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Teste de Cores RGB</title>
+  <script type="application/javascript">
+    function init() {
+    var canvas = document.getElementById("canvas");
+    if (canvas.getContext) {
+        var ctx = canvas.getContext("2d");
+
+        // Cores primárias RGB
+        ctx.fillStyle = "rgb(255, 0, 0)";   // Vermelho
+        ctx.fillRect(20, 20, 100, 80);
+
+        ctx.fillStyle = "rgb(0, 255, 0)";   // Verde
+        ctx.fillRect(140, 20, 100, 80);
+
+        ctx.fillStyle = "rgb(0, 0, 255)";   // Azul
+        ctx.fillRect(260, 20, 100, 80);
+
+        // Cores secundárias (misturas)
+        ctx.fillStyle = "rgb(255, 255, 0)"; // Amarelo (R + G)
+        ctx.fillRect(20, 120, 100, 80);
+
+        ctx.fillStyle = "rgb(0, 255, 255)"; // Ciano (G + B)
+        ctx.fillRect(140, 120, 100, 80);
+
+        ctx.fillStyle = "rgb(255, 0, 255)"; // Magenta (R + B)
+        ctx.fillRect(260, 120, 100, 80);
+    }
+    }
+
+  </script>
+</head>
+<body onload="init();">
+  <h3>Teste de cor RGB</h3>
+  <canvas id="canvas" width="400" height="250"></canvas>
+</body>
+</html>Pel
